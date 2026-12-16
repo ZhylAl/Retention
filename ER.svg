@@ -1,0 +1,361 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1525" viewBox="0 0 1360 1525" role="img" aria-labelledby="title description">
+<title id="title">Retention · PostgreSQL ER diagram</title>
+<desc id="description">11 tables, 95 columns, and 11 relationships. A delete trigger populates the contract archive.</desc>
+<defs>
+  <marker id="many" viewBox="0 0 24 16" markerWidth="24" markerHeight="16" refX="23" refY="8" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M12 8L23 2M12 8L23 14" fill="none" stroke="#516981" stroke-width="1.5"/>
+    <circle cx="7" cy="8" r="3" fill="#f3f6fa" stroke="#516981" stroke-width="1.5"/>
+  </marker>
+  <marker id="one" viewBox="0 0 16 16" markerWidth="16" markerHeight="16" refX="0" refY="8" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M6 2V14M10 2V14" stroke="#516981" stroke-width="1.5"/>
+  </marker>
+  <marker id="optional" viewBox="0 0 17 16" markerWidth="17" markerHeight="16" refX="0" refY="8" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M4 2V14" stroke="#516981" stroke-width="1.5"/>
+    <circle cx="11" cy="8" r="3" fill="#ffffff" stroke="#516981" stroke-width="1.5"/>
+  </marker>
+</defs>
+<rect width="1360" height="1525" fill="#f3f6fa"/>
+<text x="48" y="52" font-family="system-ui, sans-serif" font-size="29" font-weight="700" fill="#13243a">Retention · PostgreSQL</text>
+<text x="48" y="79" font-family="system-ui, sans-serif" font-size="15" fill="#3c526a">11 tables · 95 columns · 11 foreign keys</text>
+
+<path d="M1102 408 V490" stroke="#516981" stroke-width="1.5" fill="none" marker-start="url(#one)" marker-end="url(#many)"><title>Promotions → PromotionConditions · PromotionId</title></path>
+<path d="M655 192 V490" stroke="#516981" stroke-width="1.5" fill="none" marker-start="url(#one)" marker-end="url(#many)"><title>ServiceTypes → Services · ServiceTypeId</title></path>
+<path d="M223 432 V490" stroke="#516981" stroke-width="1.5" fill="none" marker-start="url(#one)" marker-end="url(#many)"><title>Customers → Contracts · CustomerId</title></path>
+<path d="M480 572 H398" stroke="#516981" stroke-width="1.5" fill="none" marker-start="url(#one)" marker-end="url(#many)"><title>Services → Contracts · ServiceId</title></path>
+<path d="M1262 255 H1308 V970 H1262" stroke="#516981" stroke-width="1.5" fill="none" marker-start="url(#one)" marker-end="url(#many)"><title>Promotions → PromotionServices · PromotionId</title></path>
+<path d="M704 670 V854 H1032 V930" stroke="#516981" stroke-width="1.5" fill="none" marker-start="url(#one)" marker-end="url(#many)"><title>Services → PromotionServices · ServiceId</title></path>
+<path d="M342 838 V885 H573 V930" stroke="#516981" stroke-width="1.5" fill="none" marker-start="url(#one)" marker-end="url(#many)"><title>Contracts → CustomerOffers · ContractId, CustomerId</title></path>
+<path d="M912 237 H865 V965 H830" stroke="#516981" stroke-width="1.5" fill="none" marker-start="url(#one)" marker-end="url(#many)"><title>Promotions → CustomerOffers · PromotionId</title></path>
+<path d="M181 838 V930" stroke="#516981" stroke-width="1.5" fill="none" marker-start="url(#one)" marker-end="url(#many)"><title>Contracts → Communications · ContractId, CustomerId</title></path>
+<path d="M480 1032 H398" stroke="#516981" stroke-width="1.5" fill="none" marker-start="url(#optional)" marker-end="url(#many)"><title>CustomerOffers → Communications · CustomerOfferId, ContractId</title></path>
+<path d="M223 1206 V1320" stroke="#516981" stroke-width="1.5" fill="none" marker-start="url(#one)" marker-end="url(#many)"><title>Communications → CommunicationAttempts · CommunicationId</title></path>
+<g font-family="system-ui, sans-serif"><rect x="48" y="108" width="350" height="324" rx="7" fill="#ffffff"/>
+<path d="M48 144V115Q48 108 55 108H391Q398 108 398 115V144Z" fill="#15304e"/>
+<text x="62" y="132" fill="#ffffff" font-size="16" font-weight="700">Customers</text>
+<rect x="49" y="144" width="348" height="24" fill="#e7eef6"/>
+<text x="60" y="161" fill="#13243a" font-size="13" font-weight="600">CustomerId</text>
+<text x="272" y="161" fill="#334963" font-size="12">uuid</text>
+<text x="386" y="161" fill="#334963" font-size="11" text-anchor="end">PK</text>
+<text x="60" y="185" fill="#13243a" font-size="13" font-weight="600">FirstName</text>
+<text x="272" y="185" fill="#334963" font-size="12">varchar</text>
+<rect x="49" y="192" width="348" height="24" fill="#e7eef6"/>
+<text x="60" y="209" fill="#13243a" font-size="13" font-weight="600">LastName</text>
+<text x="272" y="209" fill="#334963" font-size="12">varchar</text>
+<text x="60" y="233" fill="#13243a" font-size="13" font-weight="600">DateOfBirth</text>
+<text x="272" y="233" fill="#334963" font-size="12">date</text>
+<rect x="49" y="240" width="348" height="24" fill="#e7eef6"/>
+<text x="60" y="257" fill="#13243a" font-size="13" font-weight="600">Email</text>
+<text x="272" y="257" fill="#334963" font-size="12">varchar</text>
+<text x="386" y="257" fill="#334963" font-size="11" text-anchor="end">nullable</text>
+<text x="60" y="281" fill="#13243a" font-size="13" font-weight="600">PhoneNumber</text>
+<text x="272" y="281" fill="#334963" font-size="12">varchar</text>
+<text x="386" y="281" fill="#334963" font-size="11" text-anchor="end">nullable</text>
+<rect x="49" y="288" width="348" height="24" fill="#e7eef6"/>
+<text x="60" y="305" fill="#13243a" font-size="13" font-weight="600">MaritalStatus</text>
+<text x="272" y="305" fill="#334963" font-size="12">varchar</text>
+<text x="386" y="305" fill="#334963" font-size="11" text-anchor="end">nullable</text>
+<text x="60" y="329" fill="#13243a" font-size="13" font-weight="600">HasChildren</text>
+<text x="272" y="329" fill="#334963" font-size="12">boolean</text>
+<text x="386" y="329" fill="#334963" font-size="11" text-anchor="end">nullable</text>
+<rect x="49" y="336" width="348" height="24" fill="#e7eef6"/>
+<text x="60" y="353" fill="#13243a" font-size="13" font-weight="600">HasPet</text>
+<text x="272" y="353" fill="#334963" font-size="12">boolean</text>
+<text x="386" y="353" fill="#334963" font-size="11" text-anchor="end">nullable</text>
+<text x="60" y="377" fill="#13243a" font-size="13" font-weight="600">Address</text>
+<text x="272" y="377" fill="#334963" font-size="12">varchar</text>
+<rect x="49" y="384" width="348" height="24" fill="#e7eef6"/>
+<text x="60" y="401" fill="#13243a" font-size="13" font-weight="600">RegisteredAtUtc</text>
+<text x="272" y="401" fill="#334963" font-size="12">timestamptz</text>
+<text x="60" y="425" fill="#13243a" font-size="13" font-weight="600">Status</text>
+<text x="272" y="425" fill="#334963" font-size="12">varchar</text>
+<rect x="48" y="108" width="350" height="324" rx="7" fill="none" stroke="#9aacc2"/><title>Customers</title></g>
+<g font-family="system-ui, sans-serif"><rect x="912" y="108" width="350" height="300" rx="7" fill="#ffffff"/>
+<path d="M912 144V115Q912 108 919 108H1255Q1262 108 1262 115V144Z" fill="#15304e"/>
+<text x="926" y="132" fill="#ffffff" font-size="16" font-weight="700">Promotions</text>
+<rect x="913" y="144" width="348" height="24" fill="#e7eef6"/>
+<text x="924" y="161" fill="#13243a" font-size="13" font-weight="600">PromotionId</text>
+<text x="1136" y="161" fill="#334963" font-size="12">uuid</text>
+<text x="1250" y="161" fill="#334963" font-size="11" text-anchor="end">PK</text>
+<text x="924" y="185" fill="#13243a" font-size="13" font-weight="600">Name</text>
+<text x="1136" y="185" fill="#334963" font-size="12">varchar</text>
+<rect x="913" y="192" width="348" height="24" fill="#e7eef6"/>
+<text x="924" y="209" fill="#13243a" font-size="13" font-weight="600">Description</text>
+<text x="1136" y="209" fill="#334963" font-size="12">text</text>
+<text x="924" y="233" fill="#13243a" font-size="13" font-weight="600">PromotionType</text>
+<text x="1136" y="233" fill="#334963" font-size="12">varchar</text>
+<rect x="913" y="240" width="348" height="24" fill="#e7eef6"/>
+<text x="924" y="257" fill="#13243a" font-size="13" font-weight="600">DiscountPercentage</text>
+<text x="1136" y="257" fill="#334963" font-size="12">numeric</text>
+<text x="924" y="281" fill="#13243a" font-size="13" font-weight="600">StartDate</text>
+<text x="1136" y="281" fill="#334963" font-size="12">date</text>
+<rect x="913" y="288" width="348" height="24" fill="#e7eef6"/>
+<text x="924" y="305" fill="#13243a" font-size="13" font-weight="600">EndDate</text>
+<text x="1136" y="305" fill="#334963" font-size="12">date</text>
+<text x="924" y="329" fill="#13243a" font-size="13" font-weight="600">DiscountDurationMonths</text>
+<text x="1136" y="329" fill="#334963" font-size="12">integer</text>
+<rect x="913" y="336" width="348" height="24" fill="#e7eef6"/>
+<text x="924" y="353" fill="#13243a" font-size="13" font-weight="600">Status</text>
+<text x="1136" y="353" fill="#334963" font-size="12">varchar</text>
+<text x="924" y="377" fill="#13243a" font-size="13" font-weight="600">CreatedAtUtc</text>
+<text x="1136" y="377" fill="#334963" font-size="12">timestamptz</text>
+<rect x="913" y="384" width="348" height="24" fill="#e7eef6"/>
+<text x="924" y="401" fill="#13243a" font-size="13" font-weight="600">UpdatedAtUtc</text>
+<text x="1136" y="401" fill="#334963" font-size="12">timestamptz</text>
+<rect x="912" y="108" width="350" height="300" rx="7" fill="none" stroke="#9aacc2"/><title>Promotions</title></g>
+<g font-family="system-ui, sans-serif"><rect x="480" y="108" width="350" height="84" rx="7" fill="#ffffff"/>
+<path d="M480 144V115Q480 108 487 108H823Q830 108 830 115V144Z" fill="#15304e"/>
+<text x="494" y="132" fill="#ffffff" font-size="16" font-weight="700">ServiceTypes</text>
+<rect x="481" y="144" width="348" height="24" fill="#e7eef6"/>
+<text x="492" y="161" fill="#13243a" font-size="13" font-weight="600">ServiceTypeId</text>
+<text x="704" y="161" fill="#334963" font-size="12">integer</text>
+<text x="818" y="161" fill="#334963" font-size="11" text-anchor="end">PK</text>
+<text x="492" y="185" fill="#13243a" font-size="13" font-weight="600">Name</text>
+<text x="704" y="185" fill="#334963" font-size="12">varchar</text>
+<text x="818" y="185" fill="#334963" font-size="11" text-anchor="end">UK</text>
+<rect x="480" y="108" width="350" height="84" rx="7" fill="none" stroke="#9aacc2"/><title>ServiceTypes</title></g>
+<g font-family="system-ui, sans-serif"><rect x="912" y="490" width="350" height="180" rx="7" fill="#ffffff"/>
+<path d="M912 526V497Q912 490 919 490H1255Q1262 490 1262 497V526Z" fill="#15304e"/>
+<text x="926" y="514" fill="#ffffff" font-size="16" font-weight="700">PromotionConditions</text>
+<rect x="913" y="526" width="348" height="24" fill="#e7eef6"/>
+<text x="924" y="543" fill="#13243a" font-size="13" font-weight="600">PromotionConditionId</text>
+<text x="1136" y="543" fill="#334963" font-size="12">uuid</text>
+<text x="1250" y="543" fill="#334963" font-size="11" text-anchor="end">PK</text>
+<text x="924" y="567" fill="#13243a" font-size="13" font-weight="600">PromotionId</text>
+<text x="1136" y="567" fill="#334963" font-size="12">uuid</text>
+<text x="1250" y="567" fill="#334963" font-size="11" text-anchor="end">FK</text>
+<rect x="913" y="574" width="348" height="24" fill="#e7eef6"/>
+<text x="924" y="591" fill="#13243a" font-size="13" font-weight="600">Argument</text>
+<text x="1136" y="591" fill="#334963" font-size="12">varchar</text>
+<text x="924" y="615" fill="#13243a" font-size="13" font-weight="600">Operator</text>
+<text x="1136" y="615" fill="#334963" font-size="12">varchar</text>
+<rect x="913" y="622" width="348" height="24" fill="#e7eef6"/>
+<text x="924" y="639" fill="#13243a" font-size="13" font-weight="600">Value</text>
+<text x="1136" y="639" fill="#334963" font-size="12">text</text>
+<text x="924" y="663" fill="#13243a" font-size="13" font-weight="600">GroupNumber</text>
+<text x="1136" y="663" fill="#334963" font-size="12">integer</text>
+<rect x="912" y="490" width="350" height="180" rx="7" fill="none" stroke="#9aacc2"/><title>PromotionConditions</title></g>
+<g font-family="system-ui, sans-serif"><rect x="480" y="490" width="350" height="180" rx="7" fill="#ffffff"/>
+<path d="M480 526V497Q480 490 487 490H823Q830 490 830 497V526Z" fill="#15304e"/>
+<text x="494" y="514" fill="#ffffff" font-size="16" font-weight="700">Services</text>
+<rect x="481" y="526" width="348" height="24" fill="#e7eef6"/>
+<text x="492" y="543" fill="#13243a" font-size="13" font-weight="600">ServiceId</text>
+<text x="704" y="543" fill="#334963" font-size="12">uuid</text>
+<text x="818" y="543" fill="#334963" font-size="11" text-anchor="end">PK</text>
+<text x="492" y="567" fill="#13243a" font-size="13" font-weight="600">ServiceTypeId</text>
+<text x="704" y="567" fill="#334963" font-size="12">integer</text>
+<text x="818" y="567" fill="#334963" font-size="11" text-anchor="end">FK</text>
+<rect x="481" y="574" width="348" height="24" fill="#e7eef6"/>
+<text x="492" y="591" fill="#13243a" font-size="13" font-weight="600">Name</text>
+<text x="704" y="591" fill="#334963" font-size="12">varchar</text>
+<text x="492" y="615" fill="#13243a" font-size="13" font-weight="600">Description</text>
+<text x="704" y="615" fill="#334963" font-size="12">text</text>
+<rect x="481" y="622" width="348" height="24" fill="#e7eef6"/>
+<text x="492" y="639" fill="#13243a" font-size="13" font-weight="600">BaseMonthlyPrice</text>
+<text x="704" y="639" fill="#334963" font-size="12">numeric</text>
+<text x="492" y="663" fill="#13243a" font-size="13" font-weight="600">IsAvailable</text>
+<text x="704" y="663" fill="#334963" font-size="12">boolean</text>
+<rect x="480" y="490" width="350" height="180" rx="7" fill="none" stroke="#9aacc2"/><title>Services</title></g>
+<g font-family="system-ui, sans-serif"><rect x="48" y="490" width="350" height="348" rx="7" fill="#ffffff"/>
+<path d="M48 526V497Q48 490 55 490H391Q398 490 398 497V526Z" fill="#15304e"/>
+<text x="62" y="514" fill="#ffffff" font-size="16" font-weight="700">Contracts</text>
+<rect x="49" y="526" width="348" height="24" fill="#e7eef6"/>
+<text x="60" y="543" fill="#13243a" font-size="13" font-weight="600">ContractId</text>
+<text x="272" y="543" fill="#334963" font-size="12">uuid</text>
+<text x="386" y="543" fill="#334963" font-size="11" text-anchor="end">PK</text>
+<text x="60" y="567" fill="#13243a" font-size="13" font-weight="600">ContractNumber</text>
+<text x="272" y="567" fill="#334963" font-size="12">varchar</text>
+<text x="386" y="567" fill="#334963" font-size="11" text-anchor="end">UK</text>
+<rect x="49" y="574" width="348" height="24" fill="#e7eef6"/>
+<text x="60" y="591" fill="#13243a" font-size="13" font-weight="600">CustomerId</text>
+<text x="272" y="591" fill="#334963" font-size="12">uuid</text>
+<text x="386" y="591" fill="#334963" font-size="11" text-anchor="end">FK</text>
+<text x="60" y="615" fill="#13243a" font-size="13" font-weight="600">ServiceId</text>
+<text x="272" y="615" fill="#334963" font-size="12">uuid</text>
+<text x="386" y="615" fill="#334963" font-size="11" text-anchor="end">FK</text>
+<rect x="49" y="622" width="348" height="24" fill="#e7eef6"/>
+<text x="60" y="639" fill="#13243a" font-size="13" font-weight="600">SignedDate</text>
+<text x="272" y="639" fill="#334963" font-size="12">date</text>
+<text x="60" y="663" fill="#13243a" font-size="13" font-weight="600">StartDate</text>
+<text x="272" y="663" fill="#334963" font-size="12">date</text>
+<rect x="49" y="670" width="348" height="24" fill="#e7eef6"/>
+<text x="60" y="687" fill="#13243a" font-size="13" font-weight="600">DurationMonths</text>
+<text x="272" y="687" fill="#334963" font-size="12">integer</text>
+<text x="60" y="711" fill="#13243a" font-size="13" font-weight="600">EndDate</text>
+<text x="272" y="711" fill="#334963" font-size="12">date</text>
+<text x="386" y="711" fill="#334963" font-size="11" text-anchor="end">computed</text>
+<rect x="49" y="718" width="348" height="24" fill="#e7eef6"/>
+<text x="60" y="735" fill="#13243a" font-size="13" font-weight="600">MonthlyPrice</text>
+<text x="272" y="735" fill="#334963" font-size="12">numeric</text>
+<text x="60" y="759" fill="#13243a" font-size="13" font-weight="600">DiscountPercentage</text>
+<text x="272" y="759" fill="#334963" font-size="12">numeric</text>
+<rect x="49" y="766" width="348" height="24" fill="#e7eef6"/>
+<text x="60" y="783" fill="#13243a" font-size="13" font-weight="600">DiscountEndDate</text>
+<text x="272" y="783" fill="#334963" font-size="12">date</text>
+<text x="386" y="783" fill="#334963" font-size="11" text-anchor="end">nullable</text>
+<text x="60" y="807" fill="#13243a" font-size="13" font-weight="600">Status</text>
+<text x="272" y="807" fill="#334963" font-size="12">varchar</text>
+<rect x="49" y="814" width="348" height="24" fill="#e7eef6"/>
+<text x="60" y="831" fill="#13243a" font-size="13" font-weight="600">CancelledDate</text>
+<text x="272" y="831" fill="#334963" font-size="12">date</text>
+<text x="386" y="831" fill="#334963" font-size="11" text-anchor="end">nullable</text>
+<rect x="48" y="490" width="350" height="348" rx="7" fill="none" stroke="#9aacc2"/><title>Contracts</title></g>
+<g font-family="system-ui, sans-serif"><rect x="912" y="1090" width="350" height="396" rx="7" fill="#ffffff"/>
+<path d="M912 1126V1097Q912 1090 919 1090H1255Q1262 1090 1262 1097V1126Z" fill="#15304e"/>
+<text x="926" y="1114" fill="#ffffff" font-size="16" font-weight="700">ArchivedContracts</text>
+<rect x="913" y="1126" width="348" height="24" fill="#e7eef6"/>
+<text x="924" y="1143" fill="#13243a" font-size="13" font-weight="600">ArchivedContractId</text>
+<text x="1136" y="1143" fill="#334963" font-size="12">uuid</text>
+<text x="1250" y="1143" fill="#334963" font-size="11" text-anchor="end">PK</text>
+<text x="924" y="1167" fill="#13243a" font-size="13" font-weight="600">DeletedAtUtc</text>
+<text x="1136" y="1167" fill="#334963" font-size="12">timestamptz</text>
+<rect x="913" y="1174" width="348" height="24" fill="#e7eef6"/>
+<text x="924" y="1191" fill="#13243a" font-size="13" font-weight="600">ContractId</text>
+<text x="1136" y="1191" fill="#334963" font-size="12">uuid</text>
+<text x="924" y="1215" fill="#13243a" font-size="13" font-weight="600">ContractNumber</text>
+<text x="1136" y="1215" fill="#334963" font-size="12">varchar</text>
+<rect x="913" y="1222" width="348" height="24" fill="#e7eef6"/>
+<text x="924" y="1239" fill="#13243a" font-size="13" font-weight="600">CustomerId</text>
+<text x="1136" y="1239" fill="#334963" font-size="12">uuid</text>
+<text x="924" y="1263" fill="#13243a" font-size="13" font-weight="600">ServiceId</text>
+<text x="1136" y="1263" fill="#334963" font-size="12">uuid</text>
+<rect x="913" y="1270" width="348" height="24" fill="#e7eef6"/>
+<text x="924" y="1287" fill="#13243a" font-size="13" font-weight="600">SignedDate</text>
+<text x="1136" y="1287" fill="#334963" font-size="12">date</text>
+<text x="924" y="1311" fill="#13243a" font-size="13" font-weight="600">StartDate</text>
+<text x="1136" y="1311" fill="#334963" font-size="12">date</text>
+<rect x="913" y="1318" width="348" height="24" fill="#e7eef6"/>
+<text x="924" y="1335" fill="#13243a" font-size="13" font-weight="600">DurationMonths</text>
+<text x="1136" y="1335" fill="#334963" font-size="12">integer</text>
+<text x="924" y="1359" fill="#13243a" font-size="13" font-weight="600">EndDate</text>
+<text x="1136" y="1359" fill="#334963" font-size="12">date</text>
+<rect x="913" y="1366" width="348" height="24" fill="#e7eef6"/>
+<text x="924" y="1383" fill="#13243a" font-size="13" font-weight="600">MonthlyPrice</text>
+<text x="1136" y="1383" fill="#334963" font-size="12">numeric</text>
+<text x="924" y="1407" fill="#13243a" font-size="13" font-weight="600">DiscountPercentage</text>
+<text x="1136" y="1407" fill="#334963" font-size="12">numeric</text>
+<rect x="913" y="1414" width="348" height="24" fill="#e7eef6"/>
+<text x="924" y="1431" fill="#13243a" font-size="13" font-weight="600">DiscountEndDate</text>
+<text x="1136" y="1431" fill="#334963" font-size="12">date</text>
+<text x="1250" y="1431" fill="#334963" font-size="11" text-anchor="end">nullable</text>
+<text x="924" y="1455" fill="#13243a" font-size="13" font-weight="600">Status</text>
+<text x="1136" y="1455" fill="#334963" font-size="12">varchar</text>
+<rect x="913" y="1462" width="348" height="24" fill="#e7eef6"/>
+<text x="924" y="1479" fill="#13243a" font-size="13" font-weight="600">CancelledDate</text>
+<text x="1136" y="1479" fill="#334963" font-size="12">date</text>
+<text x="1250" y="1479" fill="#334963" font-size="11" text-anchor="end">nullable</text>
+<rect x="912" y="1090" width="350" height="396" rx="7" fill="none" stroke="#9aacc2"/><title>ArchivedContracts</title></g>
+<g font-family="system-ui, sans-serif"><rect x="912" y="930" width="350" height="84" rx="7" fill="#ffffff"/>
+<path d="M912 966V937Q912 930 919 930H1255Q1262 930 1262 937V966Z" fill="#15304e"/>
+<text x="926" y="954" fill="#ffffff" font-size="16" font-weight="700">PromotionServices</text>
+<rect x="913" y="966" width="348" height="24" fill="#e7eef6"/>
+<text x="924" y="983" fill="#13243a" font-size="13" font-weight="600">PromotionId</text>
+<text x="1136" y="983" fill="#334963" font-size="12">uuid</text>
+<text x="1250" y="983" fill="#334963" font-size="11" text-anchor="end">PK, FK</text>
+<text x="924" y="1007" fill="#13243a" font-size="13" font-weight="600">ServiceId</text>
+<text x="1136" y="1007" fill="#334963" font-size="12">uuid</text>
+<text x="1250" y="1007" fill="#334963" font-size="11" text-anchor="end">PK, FK</text>
+<rect x="912" y="930" width="350" height="84" rx="7" fill="none" stroke="#9aacc2"/><title>PromotionServices</title></g>
+<g font-family="system-ui, sans-serif"><rect x="480" y="930" width="350" height="324" rx="7" fill="#ffffff"/>
+<path d="M480 966V937Q480 930 487 930H823Q830 930 830 937V966Z" fill="#15304e"/>
+<text x="494" y="954" fill="#ffffff" font-size="16" font-weight="700">CustomerOffers</text>
+<rect x="481" y="966" width="348" height="24" fill="#e7eef6"/>
+<text x="492" y="983" fill="#13243a" font-size="13" font-weight="600">CustomerOfferId</text>
+<text x="704" y="983" fill="#334963" font-size="12">uuid</text>
+<text x="818" y="983" fill="#334963" font-size="11" text-anchor="end">PK</text>
+<text x="492" y="1007" fill="#13243a" font-size="13" font-weight="600">CustomerId</text>
+<text x="704" y="1007" fill="#334963" font-size="12">uuid</text>
+<text x="818" y="1007" fill="#334963" font-size="11" text-anchor="end">FK</text>
+<rect x="481" y="1014" width="348" height="24" fill="#e7eef6"/>
+<text x="492" y="1031" fill="#13243a" font-size="13" font-weight="600">ContractId</text>
+<text x="704" y="1031" fill="#334963" font-size="12">uuid</text>
+<text x="818" y="1031" fill="#334963" font-size="11" text-anchor="end">FK</text>
+<text x="492" y="1055" fill="#13243a" font-size="13" font-weight="600">PromotionId</text>
+<text x="704" y="1055" fill="#334963" font-size="12">uuid</text>
+<text x="818" y="1055" fill="#334963" font-size="11" text-anchor="end">FK</text>
+<rect x="481" y="1062" width="348" height="24" fill="#e7eef6"/>
+<text x="492" y="1079" fill="#13243a" font-size="13" font-weight="600">CreatedAtUtc</text>
+<text x="704" y="1079" fill="#334963" font-size="12">timestamptz</text>
+<text x="492" y="1103" fill="#13243a" font-size="13" font-weight="600">ValidUntilUtc</text>
+<text x="704" y="1103" fill="#334963" font-size="12">timestamptz</text>
+<rect x="481" y="1110" width="348" height="24" fill="#e7eef6"/>
+<text x="492" y="1127" fill="#13243a" font-size="13" font-weight="600">OfferedDiscountPercentage</text>
+<text x="704" y="1127" fill="#334963" font-size="12">numeric</text>
+<text x="492" y="1151" fill="#13243a" font-size="13" font-weight="600">OfferedDiscountDurationMonths</text>
+<text x="704" y="1151" fill="#334963" font-size="12">integer</text>
+<rect x="481" y="1158" width="348" height="24" fill="#e7eef6"/>
+<text x="492" y="1175" fill="#13243a" font-size="13" font-weight="600">OfferedMonthlyPrice</text>
+<text x="704" y="1175" fill="#334963" font-size="12">numeric</text>
+<text x="492" y="1199" fill="#13243a" font-size="13" font-weight="600">OfferedContractDurationMonths</text>
+<text x="704" y="1199" fill="#334963" font-size="12">integer</text>
+<rect x="481" y="1206" width="348" height="24" fill="#e7eef6"/>
+<text x="492" y="1223" fill="#13243a" font-size="13" font-weight="600">OfferedTerms</text>
+<text x="704" y="1223" fill="#334963" font-size="12">text</text>
+<text x="492" y="1247" fill="#13243a" font-size="13" font-weight="600">Status</text>
+<text x="704" y="1247" fill="#334963" font-size="12">varchar</text>
+<rect x="480" y="930" width="350" height="324" rx="7" fill="none" stroke="#9aacc2"/><title>CustomerOffers</title></g>
+<g font-family="system-ui, sans-serif"><rect x="48" y="930" width="350" height="276" rx="7" fill="#ffffff"/>
+<path d="M48 966V937Q48 930 55 930H391Q398 930 398 937V966Z" fill="#15304e"/>
+<text x="62" y="954" fill="#ffffff" font-size="16" font-weight="700">Communications</text>
+<rect x="49" y="966" width="348" height="24" fill="#e7eef6"/>
+<text x="60" y="983" fill="#13243a" font-size="13" font-weight="600">CommunicationId</text>
+<text x="272" y="983" fill="#334963" font-size="12">uuid</text>
+<text x="386" y="983" fill="#334963" font-size="11" text-anchor="end">PK</text>
+<text x="60" y="1007" fill="#13243a" font-size="13" font-weight="600">CustomerId</text>
+<text x="272" y="1007" fill="#334963" font-size="12">uuid</text>
+<text x="386" y="1007" fill="#334963" font-size="11" text-anchor="end">FK</text>
+<rect x="49" y="1014" width="348" height="24" fill="#e7eef6"/>
+<text x="60" y="1031" fill="#13243a" font-size="13" font-weight="600">ContractId</text>
+<text x="272" y="1031" fill="#334963" font-size="12">uuid</text>
+<text x="386" y="1031" fill="#334963" font-size="11" text-anchor="end">FK</text>
+<text x="60" y="1055" fill="#13243a" font-size="13" font-weight="600">CustomerOfferId</text>
+<text x="272" y="1055" fill="#334963" font-size="12">uuid</text>
+<text x="386" y="1055" fill="#334963" font-size="11" text-anchor="end">FK nullable</text>
+<rect x="49" y="1062" width="348" height="24" fill="#e7eef6"/>
+<text x="60" y="1079" fill="#13243a" font-size="13" font-weight="600">CommunicationType</text>
+<text x="272" y="1079" fill="#334963" font-size="12">varchar</text>
+<text x="60" y="1103" fill="#13243a" font-size="13" font-weight="600">CommunicationReason</text>
+<text x="272" y="1103" fill="#334963" font-size="12">varchar</text>
+<rect x="49" y="1110" width="348" height="24" fill="#e7eef6"/>
+<text x="60" y="1127" fill="#13243a" font-size="13" font-weight="600">ScheduledAtUtc</text>
+<text x="272" y="1127" fill="#334963" font-size="12">timestamptz</text>
+<text x="60" y="1151" fill="#13243a" font-size="13" font-weight="600">SentAtUtc</text>
+<text x="272" y="1151" fill="#334963" font-size="12">timestamptz</text>
+<text x="386" y="1151" fill="#334963" font-size="11" text-anchor="end">nullable</text>
+<rect x="49" y="1158" width="348" height="24" fill="#e7eef6"/>
+<text x="60" y="1175" fill="#13243a" font-size="13" font-weight="600">Status</text>
+<text x="272" y="1175" fill="#334963" font-size="12">varchar</text>
+<text x="60" y="1199" fill="#13243a" font-size="13" font-weight="600">AttemptCount</text>
+<text x="272" y="1199" fill="#334963" font-size="12">integer</text>
+<rect x="48" y="930" width="350" height="276" rx="7" fill="none" stroke="#9aacc2"/><title>Communications</title></g>
+<g font-family="system-ui, sans-serif"><rect x="48" y="1320" width="350" height="180" rx="7" fill="#ffffff"/>
+<path d="M48 1356V1327Q48 1320 55 1320H391Q398 1320 398 1327V1356Z" fill="#15304e"/>
+<text x="62" y="1344" fill="#ffffff" font-size="16" font-weight="700">CommunicationAttempts</text>
+<rect x="49" y="1356" width="348" height="24" fill="#e7eef6"/>
+<text x="60" y="1373" fill="#13243a" font-size="13" font-weight="600">CommunicationAttemptId</text>
+<text x="272" y="1373" fill="#334963" font-size="12">integer</text>
+<text x="386" y="1373" fill="#334963" font-size="11" text-anchor="end">PK</text>
+<text x="60" y="1397" fill="#13243a" font-size="13" font-weight="600">CommunicationId</text>
+<text x="272" y="1397" fill="#334963" font-size="12">uuid</text>
+<text x="386" y="1397" fill="#334963" font-size="11" text-anchor="end">FK</text>
+<rect x="49" y="1404" width="348" height="24" fill="#e7eef6"/>
+<text x="60" y="1421" fill="#13243a" font-size="13" font-weight="600">AttemptNumber</text>
+<text x="272" y="1421" fill="#334963" font-size="12">integer</text>
+<text x="60" y="1445" fill="#13243a" font-size="13" font-weight="600">AttemptedAtUtc</text>
+<text x="272" y="1445" fill="#334963" font-size="12">timestamptz</text>
+<rect x="49" y="1452" width="348" height="24" fill="#e7eef6"/>
+<text x="60" y="1469" fill="#13243a" font-size="13" font-weight="600">Status</text>
+<text x="272" y="1469" fill="#334963" font-size="12">varchar</text>
+<text x="60" y="1493" fill="#13243a" font-size="13" font-weight="600">ErrorMessage</text>
+<text x="272" y="1493" fill="#334963" font-size="12">text</text>
+<text x="386" y="1493" fill="#334963" font-size="11" text-anchor="end">nullable</text>
+<rect x="48" y="1320" width="350" height="180" rx="7" fill="none" stroke="#9aacc2"/><title>CommunicationAttempts</title></g>
+<rect x="1063.1" y="430" width="77.8" height="20" rx="4" fill="#f3f6fa"/><text x="1102" y="444" text-anchor="middle" fill="#243b55" font-family="system-ui, sans-serif" font-size="11">PromotionId</text>
+<rect x="610.3" y="318" width="89.39999999999999" height="20" rx="4" fill="#f3f6fa"/><text x="655" y="332" text-anchor="middle" fill="#243b55" font-family="system-ui, sans-serif" font-size="11">ServiceTypeId</text>
+<rect x="187.0" y="444" width="72.0" height="20" rx="4" fill="#f3f6fa"/><text x="223" y="458" text-anchor="middle" fill="#243b55" font-family="system-ui, sans-serif" font-size="11">CustomerId</text>
+<rect x="1269.1" y="606" width="77.8" height="20" rx="4" fill="#f3f6fa"/><text x="1308" y="620" text-anchor="middle" fill="#243b55" font-family="system-ui, sans-serif" font-size="11">PromotionId</text>
+<rect x="951.9" y="844" width="66.19999999999999" height="20" rx="4" fill="#f3f6fa"/><text x="985" y="858" text-anchor="middle" fill="#243b55" font-family="system-ui, sans-serif" font-size="11">ServiceId</text>
+<rect x="374.2" y="875" width="141.6" height="20" rx="4" fill="#f3f6fa"/><text x="445" y="889" text-anchor="middle" fill="#243b55" font-family="system-ui, sans-serif" font-size="11">ContractId, CustomerId</text>
+<rect x="826.1" y="370" width="77.8" height="20" rx="4" fill="#f3f6fa"/><text x="865" y="384" text-anchor="middle" fill="#243b55" font-family="system-ui, sans-serif" font-size="11">PromotionId</text>
+<rect x="110.2" y="867" width="141.6" height="20" rx="4" fill="#f3f6fa"/><text x="181" y="881" text-anchor="middle" fill="#243b55" font-family="system-ui, sans-serif" font-size="11">ContractId, CustomerId</text>
+<rect x="172.5" y="1250" width="101.0" height="20" rx="4" fill="#f3f6fa"/><text x="223" y="1264" text-anchor="middle" fill="#243b55" font-family="system-ui, sans-serif" font-size="11">CommunicationId</text>
+<text x="912" y="1072" font-family="system-ui, sans-serif" font-size="13" fill="#3c526a">An AFTER DELETE trigger populates the archive</text></svg>
