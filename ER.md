@@ -17,41 +17,41 @@ erDiagram
         date DateOfBirth
         varchar Email "nullable"
         varchar PhoneNumber "nullable"
-        varchar MaritalStatus "nullable"
+        varchar MaritalStatus "enum MaritalStatus, nullable"
         boolean HasChildren "nullable"
         boolean HasPet "nullable"
         varchar Address
         timestamptz RegisteredAtUtc
-        varchar Status
+        varchar Status "enum CustomerStatus"
     }
     Promotions {
         uuid PromotionId PK
         varchar Name
         text Description
-        varchar PromotionType
+        varchar PromotionType "enum PromotionType"
         numeric DiscountPercentage
         date StartDate
         date EndDate
         integer DiscountDurationMonths
-        varchar Status
+        varchar Status "enum PromotionStatus"
         timestamptz CreatedAtUtc
         timestamptz UpdatedAtUtc
     }
     ServiceTypes {
-        integer ServiceTypeId PK
+        uuid ServiceTypeId PK
         varchar Name UK
     }
     PromotionConditions {
         uuid PromotionConditionId PK
         uuid PromotionId FK
-        varchar Argument
-        varchar Operator
+        varchar Argument "enum ConditionArgument"
+        varchar Operator "enum ComparisonOperator"
         text Value
         integer GroupNumber
     }
     Services {
         uuid ServiceId PK
-        integer ServiceTypeId FK
+        uuid ServiceTypeId FK
         varchar Name
         text Description
         numeric BaseMonthlyPrice
@@ -69,7 +69,7 @@ erDiagram
         numeric MonthlyPrice
         numeric DiscountPercentage
         date DiscountEndDate "nullable"
-        varchar Status
+        varchar Status "enum ContractStatus"
         date CancelledDate "nullable"
     }
     ArchivedContracts {
@@ -86,7 +86,7 @@ erDiagram
         numeric MonthlyPrice
         numeric DiscountPercentage
         date DiscountEndDate "nullable"
-        varchar Status
+        varchar Status "enum ContractStatus"
         date CancelledDate "nullable"
     }
     PromotionServices {
@@ -105,18 +105,18 @@ erDiagram
         numeric OfferedMonthlyPrice
         integer OfferedContractDurationMonths
         text OfferedTerms
-        varchar Status
+        varchar Status "enum OfferStatus"
     }
     Communications {
         uuid CommunicationId PK
         uuid CustomerId FK
         uuid ContractId FK
         uuid CustomerOfferId FK "nullable"
-        varchar CommunicationType
-        varchar CommunicationReason
+        varchar CommunicationType "enum CommunicationType"
+        varchar CommunicationReason "enum CommunicationReason"
         timestamptz ScheduledAtUtc
         timestamptz SentAtUtc "nullable"
-        varchar Status
+        varchar Status "enum CommunicationStatus"
         integer AttemptCount
     }
     CommunicationAttempts {
@@ -124,7 +124,7 @@ erDiagram
         uuid CommunicationId FK
         integer AttemptNumber
         timestamptz AttemptedAtUtc
-        varchar Status
+        varchar Status "enum AttemptStatus"
         text ErrorMessage "nullable"
     }
     Promotions ||--o{ PromotionConditions : "PromotionId"
@@ -144,10 +144,12 @@ erDiagram
 
 ## Database rules
 
+- Fields marked `enum` store C# enum names as `varchar(48)`. PostgreSQL enforces the allowed values with `CHECK` constraints. The Enum Reference at the bottom of the diagram lists each field and its allowed values.
+
 - An `AFTER DELETE` trigger copies all fields from a deleted `Contracts` row into `ArchivedContracts` and records when it was deleted. The archive keeps the original IDs without foreign keys. A transaction rollback reverses both the deletion and the archive insert.
 - The contract end date is calculated from its start date and term in months. The discount end date is the first day charged at full price.
 - A customer's discount periods cannot overlap. Early cancellation ends the discount. PostgreSQL uses the `btree_gist` extension to enforce this rule.
-- Conditions within a group use AND. Groups use OR. Condition values are stored as text. The application must validate service IDs stored in `Value`.
+- Conditions within a group use AND. Groups use OR. Condition values are stored as text. The `is_promotion_eligible` function validates service references and evaluates the conditions for the customer.
 - Composite foreign keys ensure that the contract belongs to the customer and that the offer belongs to the contract.
 - Contract expiration reminders are unique per contract, channel, and reason (`ContractExpiring7Days` or `ContractExpiring30Days`). Offer communications are unique per offer, channel, and reason. Each delivery attempt is recorded separately, and a trigger updates the attempt count.
 

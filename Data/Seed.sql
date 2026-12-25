@@ -8,7 +8,7 @@ DECLARE
     promotion_ids uuid[] := ARRAY[]::uuid[];
     percentages int[] := ARRAY[20, 15, 100, 10, 5, 12, 8, 25, 30, 18];
     periods int[] := ARRAY[12, 6, 3, 12, 6, 3, 12, 6, 3, 12];
-    type_id int;
+    type_id uuid;
     service_id uuid;
     customer_id uuid;
     contract_id uuid;

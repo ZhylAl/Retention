@@ -12,7 +12,7 @@ public class Service
     // Foreign key to the row in ServiceTypes that identifies this service's type.
     // For example, 300 Mbps and 1 Gbps plans have different ServiceIds,
     // but both use the same ServiceTypeId for Internet.
-    public int ServiceTypeId { get; set; }
+    public Guid ServiceTypeId { get; set; }
 
     [MaxLength(150)]
     public required string Name { get; set; }

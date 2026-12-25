@@ -5,7 +5,7 @@ public enum ConditionArgument
     CustomerAge,
     CustomerTenureMonths,
     ActiveContractCount,
-    ServiceType,
+    ActiveServiceType,
     MonthlyPrice,
     TotalMonthlyPrice,
     RemainingDays,

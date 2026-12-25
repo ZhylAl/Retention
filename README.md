@@ -24,7 +24,7 @@ Run the following command from the project root.
 dotnet run -- --seed
 ```
 
-The `--seed` command applies the `InitialCreate` and `ArchiveDeletedContracts` migrations, then populates the empty database. To apply migrations without sample data, run `dotnet run -- --migrate`.
+The `--seed` command applies the schema migrations and then populates the empty database. To apply migrations without sample data, run `dotnet run -- --migrate`.
 
 The sample data includes 30 customers, 5 service types, 65 contracts, 10 promotions, 20 offers, 42 communications, and 40 delivery attempts. The contract archive is populated when rows are deleted from `Contracts`.
 

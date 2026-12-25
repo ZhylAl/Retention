@@ -5,7 +5,7 @@ namespace Retention.Models;
 public class ServiceType
 {
     [Key]
-    public int ServiceTypeId { get; set; }
+    public Guid ServiceTypeId { get; set; }
 
     [Required, MaxLength(100)]
     public required string Name { get; set; }

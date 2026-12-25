@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1525" viewBox="0 0 1360 1525" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="2281" viewBox="0 0 1360 2281" role="img" aria-labelledby="title description">
 <title id="title">Retention · PostgreSQL ER diagram</title>
-<desc id="description">11 tables, 95 columns, and 11 relationships. A delete trigger populates the contract archive.</desc>
+<desc id="description">11 tables, 95 columns, and 11 relationships. A delete trigger populates the contract archive. The enum reference lists allowed values for 13 columns.</desc>
 <defs>
   <marker id="many" viewBox="0 0 24 16" markerWidth="24" markerHeight="16" refX="23" refY="8" markerUnits="userSpaceOnUse" orient="auto">
     <path d="M12 8L23 2M12 8L23 14" fill="none" stroke="#516981" stroke-width="1.5"/>
@@ -14,7 +14,7 @@
     <circle cx="11" cy="8" r="3" fill="#ffffff" stroke="#516981" stroke-width="1.5"/>
   </marker>
 </defs>
-<rect width="1360" height="1525" fill="#f3f6fa"/>
+<rect width="1360" height="2281" fill="#f3f6fa"/>
 <text x="48" y="52" font-family="system-ui, sans-serif" font-size="29" font-weight="700" fill="#13243a">Retention · PostgreSQL</text>
 <text x="48" y="79" font-family="system-ui, sans-serif" font-size="15" fill="#3c526a">11 tables · 95 columns · 11 foreign keys</text>
 
@@ -52,8 +52,8 @@
 <text x="386" y="281" fill="#334963" font-size="11" text-anchor="end">nullable</text>
 <rect x="49" y="288" width="348" height="24" fill="#e7eef6"/>
 <text x="60" y="305" fill="#13243a" font-size="13" font-weight="600">MaritalStatus</text>
-<text x="272" y="305" fill="#334963" font-size="12">varchar</text>
-<text x="386" y="305" fill="#334963" font-size="11" text-anchor="end">nullable</text>
+<text x="246" y="305" fill="#334963" font-size="12">varchar</text>
+<text x="386" y="305" text-anchor="end" fill="#00645e" font-size="11" font-weight="600">enum, nullable</text>
 <text x="60" y="329" fill="#13243a" font-size="13" font-weight="600">HasChildren</text>
 <text x="272" y="329" fill="#334963" font-size="12">boolean</text>
 <text x="386" y="329" fill="#334963" font-size="11" text-anchor="end">nullable</text>
@@ -68,6 +68,7 @@
 <text x="272" y="401" fill="#334963" font-size="12">timestamptz</text>
 <text x="60" y="425" fill="#13243a" font-size="13" font-weight="600">Status</text>
 <text x="272" y="425" fill="#334963" font-size="12">varchar</text>
+<text x="386" y="425" text-anchor="end" fill="#00645e" font-size="11" font-weight="600">enum</text>
 <rect x="48" y="108" width="350" height="324" rx="7" fill="none" stroke="#9aacc2"/><title>Customers</title></g>
 <g font-family="system-ui, sans-serif"><rect x="912" y="108" width="350" height="300" rx="7" fill="#ffffff"/>
 <path d="M912 144V115Q912 108 919 108H1255Q1262 108 1262 115V144Z" fill="#15304e"/>
@@ -83,6 +84,7 @@
 <text x="1136" y="209" fill="#334963" font-size="12">text</text>
 <text x="924" y="233" fill="#13243a" font-size="13" font-weight="600">PromotionType</text>
 <text x="1136" y="233" fill="#334963" font-size="12">varchar</text>
+<text x="1250" y="233" text-anchor="end" fill="#00645e" font-size="11" font-weight="600">enum</text>
 <rect x="913" y="240" width="348" height="24" fill="#e7eef6"/>
 <text x="924" y="257" fill="#13243a" font-size="13" font-weight="600">DiscountPercentage</text>
 <text x="1136" y="257" fill="#334963" font-size="12">numeric</text>
@@ -96,6 +98,7 @@
 <rect x="913" y="336" width="348" height="24" fill="#e7eef6"/>
 <text x="924" y="353" fill="#13243a" font-size="13" font-weight="600">Status</text>
 <text x="1136" y="353" fill="#334963" font-size="12">varchar</text>
+<text x="1250" y="353" text-anchor="end" fill="#00645e" font-size="11" font-weight="600">enum</text>
 <text x="924" y="377" fill="#13243a" font-size="13" font-weight="600">CreatedAtUtc</text>
 <text x="1136" y="377" fill="#334963" font-size="12">timestamptz</text>
 <rect x="913" y="384" width="348" height="24" fill="#e7eef6"/>
@@ -107,7 +110,7 @@
 <text x="494" y="132" fill="#ffffff" font-size="16" font-weight="700">ServiceTypes</text>
 <rect x="481" y="144" width="348" height="24" fill="#e7eef6"/>
 <text x="492" y="161" fill="#13243a" font-size="13" font-weight="600">ServiceTypeId</text>
-<text x="704" y="161" fill="#334963" font-size="12">integer</text>
+<text x="704" y="161" fill="#334963" font-size="12">uuid</text>
 <text x="818" y="161" fill="#334963" font-size="11" text-anchor="end">PK</text>
 <text x="492" y="185" fill="#13243a" font-size="13" font-weight="600">Name</text>
 <text x="704" y="185" fill="#334963" font-size="12">varchar</text>
@@ -126,8 +129,10 @@
 <rect x="913" y="574" width="348" height="24" fill="#e7eef6"/>
 <text x="924" y="591" fill="#13243a" font-size="13" font-weight="600">Argument</text>
 <text x="1136" y="591" fill="#334963" font-size="12">varchar</text>
+<text x="1250" y="591" text-anchor="end" fill="#00645e" font-size="11" font-weight="600">enum</text>
 <text x="924" y="615" fill="#13243a" font-size="13" font-weight="600">Operator</text>
 <text x="1136" y="615" fill="#334963" font-size="12">varchar</text>
+<text x="1250" y="615" text-anchor="end" fill="#00645e" font-size="11" font-weight="600">enum</text>
 <rect x="913" y="622" width="348" height="24" fill="#e7eef6"/>
 <text x="924" y="639" fill="#13243a" font-size="13" font-weight="600">Value</text>
 <text x="1136" y="639" fill="#334963" font-size="12">text</text>
@@ -142,7 +147,7 @@
 <text x="704" y="543" fill="#334963" font-size="12">uuid</text>
 <text x="818" y="543" fill="#334963" font-size="11" text-anchor="end">PK</text>
 <text x="492" y="567" fill="#13243a" font-size="13" font-weight="600">ServiceTypeId</text>
-<text x="704" y="567" fill="#334963" font-size="12">integer</text>
+<text x="704" y="567" fill="#334963" font-size="12">uuid</text>
 <text x="818" y="567" fill="#334963" font-size="11" text-anchor="end">FK</text>
 <rect x="481" y="574" width="348" height="24" fill="#e7eef6"/>
 <text x="492" y="591" fill="#13243a" font-size="13" font-weight="600">Name</text>
@@ -194,6 +199,7 @@
 <text x="386" y="783" fill="#334963" font-size="11" text-anchor="end">nullable</text>
 <text x="60" y="807" fill="#13243a" font-size="13" font-weight="600">Status</text>
 <text x="272" y="807" fill="#334963" font-size="12">varchar</text>
+<text x="386" y="807" text-anchor="end" fill="#00645e" font-size="11" font-weight="600">enum</text>
 <rect x="49" y="814" width="348" height="24" fill="#e7eef6"/>
 <text x="60" y="831" fill="#13243a" font-size="13" font-weight="600">CancelledDate</text>
 <text x="272" y="831" fill="#334963" font-size="12">date</text>
@@ -239,6 +245,7 @@
 <text x="1250" y="1431" fill="#334963" font-size="11" text-anchor="end">nullable</text>
 <text x="924" y="1455" fill="#13243a" font-size="13" font-weight="600">Status</text>
 <text x="1136" y="1455" fill="#334963" font-size="12">varchar</text>
+<text x="1250" y="1455" text-anchor="end" fill="#00645e" font-size="11" font-weight="600">enum</text>
 <rect x="913" y="1462" width="348" height="24" fill="#e7eef6"/>
 <text x="924" y="1479" fill="#13243a" font-size="13" font-weight="600">CancelledDate</text>
 <text x="1136" y="1479" fill="#334963" font-size="12">date</text>
@@ -292,6 +299,7 @@
 <text x="704" y="1223" fill="#334963" font-size="12">text</text>
 <text x="492" y="1247" fill="#13243a" font-size="13" font-weight="600">Status</text>
 <text x="704" y="1247" fill="#334963" font-size="12">varchar</text>
+<text x="818" y="1247" text-anchor="end" fill="#00645e" font-size="11" font-weight="600">enum</text>
 <rect x="480" y="930" width="350" height="324" rx="7" fill="none" stroke="#9aacc2"/><title>CustomerOffers</title></g>
 <g font-family="system-ui, sans-serif"><rect x="48" y="930" width="350" height="276" rx="7" fill="#ffffff"/>
 <path d="M48 966V937Q48 930 55 930H391Q398 930 398 937V966Z" fill="#15304e"/>
@@ -313,8 +321,10 @@
 <rect x="49" y="1062" width="348" height="24" fill="#e7eef6"/>
 <text x="60" y="1079" fill="#13243a" font-size="13" font-weight="600">CommunicationType</text>
 <text x="272" y="1079" fill="#334963" font-size="12">varchar</text>
+<text x="386" y="1079" text-anchor="end" fill="#00645e" font-size="11" font-weight="600">enum</text>
 <text x="60" y="1103" fill="#13243a" font-size="13" font-weight="600">CommunicationReason</text>
 <text x="272" y="1103" fill="#334963" font-size="12">varchar</text>
+<text x="386" y="1103" text-anchor="end" fill="#00645e" font-size="11" font-weight="600">enum</text>
 <rect x="49" y="1110" width="348" height="24" fill="#e7eef6"/>
 <text x="60" y="1127" fill="#13243a" font-size="13" font-weight="600">ScheduledAtUtc</text>
 <text x="272" y="1127" fill="#334963" font-size="12">timestamptz</text>
@@ -324,6 +334,7 @@
 <rect x="49" y="1158" width="348" height="24" fill="#e7eef6"/>
 <text x="60" y="1175" fill="#13243a" font-size="13" font-weight="600">Status</text>
 <text x="272" y="1175" fill="#334963" font-size="12">varchar</text>
+<text x="386" y="1175" text-anchor="end" fill="#00645e" font-size="11" font-weight="600">enum</text>
 <text x="60" y="1199" fill="#13243a" font-size="13" font-weight="600">AttemptCount</text>
 <text x="272" y="1199" fill="#334963" font-size="12">integer</text>
 <rect x="48" y="930" width="350" height="276" rx="7" fill="none" stroke="#9aacc2"/><title>Communications</title></g>
@@ -345,6 +356,7 @@
 <rect x="49" y="1452" width="348" height="24" fill="#e7eef6"/>
 <text x="60" y="1469" fill="#13243a" font-size="13" font-weight="600">Status</text>
 <text x="272" y="1469" fill="#334963" font-size="12">varchar</text>
+<text x="386" y="1469" text-anchor="end" fill="#00645e" font-size="11" font-weight="600">enum</text>
 <text x="60" y="1493" fill="#13243a" font-size="13" font-weight="600">ErrorMessage</text>
 <text x="272" y="1493" fill="#334963" font-size="12">text</text>
 <text x="386" y="1493" fill="#334963" font-size="11" text-anchor="end">nullable</text>
@@ -358,4 +370,66 @@
 <rect x="826.1" y="370" width="77.8" height="20" rx="4" fill="#f3f6fa"/><text x="865" y="384" text-anchor="middle" fill="#243b55" font-family="system-ui, sans-serif" font-size="11">PromotionId</text>
 <rect x="110.2" y="867" width="141.6" height="20" rx="4" fill="#f3f6fa"/><text x="181" y="881" text-anchor="middle" fill="#243b55" font-family="system-ui, sans-serif" font-size="11">ContractId, CustomerId</text>
 <rect x="172.5" y="1250" width="101.0" height="20" rx="4" fill="#f3f6fa"/><text x="223" y="1264" text-anchor="middle" fill="#243b55" font-family="system-ui, sans-serif" font-size="11">CommunicationId</text>
-<text x="912" y="1072" font-family="system-ui, sans-serif" font-size="13" fill="#3c526a">An AFTER DELETE trigger populates the archive</text></svg>
+<text x="912" y="1072" font-family="system-ui, sans-serif" font-size="13" fill="#3c526a">An AFTER DELETE trigger populates the archive</text>
+<g id="enum-reference" font-family="system-ui, sans-serif">
+<text x="48" y="1555" fill="#13243a" font-size="24" font-weight="700">Enum Reference</text>
+<text x="48" y="1583" fill="#334963" font-size="15" font-weight="400">EF Core stores enum values in varchar columns. PostgreSQL enforces the allowed values with CHECK constraints.</text>
+<rect x="48" y="1604" width="1214" height="38" fill="#15304e"/>
+<text x="62" y="1629" fill="#ffffff" font-size="14" font-weight="700">C# enum</text>
+<text x="274" y="1629" fill="#ffffff" font-size="14" font-weight="700">Column</text>
+<text x="635" y="1629" fill="#ffffff" font-size="14" font-weight="700">Allowed values</text>
+<rect x="48" y="1642" width="1214" height="41" fill="#e7eef6"/>
+<text x="62" y="1668" fill="#00645e" font-size="14" font-weight="600">AttemptStatus</text>
+<text x="274" y="1668" fill="#13243a" font-size="14" font-weight="400">CommunicationAttempts.Status</text>
+<text x="635" y="1668" fill="#13243a" font-size="14" font-weight="400">Sent, Failed</text>
+<rect x="48" y="1683" width="1214" height="62" fill="#ffffff"/>
+<text x="62" y="1709" fill="#00645e" font-size="14" font-weight="600">CommunicationReason</text>
+<text x="274" y="1709" fill="#13243a" font-size="14" font-weight="400">Communications.CommunicationReason</text>
+<text x="635" y="1709" fill="#13243a" font-size="14" font-weight="400">ContractExpiring7Days, ContractExpiring30Days, OfferCreated,</text>
+<text x="635" y="1730" fill="#13243a" font-size="14" font-weight="400">OfferReminder, RenewalConfirmed</text>
+<rect x="48" y="1745" width="1214" height="41" fill="#e7eef6"/>
+<text x="62" y="1771" fill="#00645e" font-size="14" font-weight="600">CommunicationType</text>
+<text x="274" y="1771" fill="#13243a" font-size="14" font-weight="400">Communications.CommunicationType</text>
+<text x="635" y="1771" fill="#13243a" font-size="14" font-weight="400">Email, Sms, PhoneCall, CallCenterNotification</text>
+<rect x="48" y="1786" width="1214" height="41" fill="#ffffff"/>
+<text x="62" y="1812" fill="#00645e" font-size="14" font-weight="600">CommunicationStatus</text>
+<text x="274" y="1812" fill="#13243a" font-size="14" font-weight="400">Communications.Status</text>
+<text x="635" y="1812" fill="#13243a" font-size="14" font-weight="400">Pending, Sent, Failed, Cancelled</text>
+<rect x="48" y="1827" width="1214" height="62" fill="#e7eef6"/>
+<text x="62" y="1853" fill="#00645e" font-size="14" font-weight="600">ContractStatus</text>
+<text x="274" y="1853" fill="#13243a" font-size="14" font-weight="400">Contracts.Status</text>
+<text x="274" y="1874" fill="#13243a" font-size="14" font-weight="400">ArchivedContracts.Status</text>
+<text x="635" y="1853" fill="#13243a" font-size="14" font-weight="400">Pending, Active, Expired, Cancelled, Renewed</text>
+<rect x="48" y="1889" width="1214" height="41" fill="#ffffff"/>
+<text x="62" y="1915" fill="#00645e" font-size="14" font-weight="600">OfferStatus</text>
+<text x="274" y="1915" fill="#13243a" font-size="14" font-weight="400">CustomerOffers.Status</text>
+<text x="635" y="1915" fill="#13243a" font-size="14" font-weight="400">Pending, Accepted, Rejected, Expired</text>
+<rect x="48" y="1930" width="1214" height="41" fill="#e7eef6"/>
+<text x="62" y="1956" fill="#00645e" font-size="14" font-weight="600">MaritalStatus</text>
+<text x="274" y="1956" fill="#13243a" font-size="14" font-weight="400">Customers.MaritalStatus</text>
+<text x="635" y="1956" fill="#13243a" font-size="14" font-weight="400">Single, Married, Divorced, Widowed, Separated</text>
+<rect x="48" y="1971" width="1214" height="41" fill="#ffffff"/>
+<text x="62" y="1997" fill="#00645e" font-size="14" font-weight="600">CustomerStatus</text>
+<text x="274" y="1997" fill="#13243a" font-size="14" font-weight="400">Customers.Status</text>
+<text x="635" y="1997" fill="#13243a" font-size="14" font-weight="400">Active, Inactive</text>
+<rect x="48" y="2012" width="1214" height="83" fill="#e7eef6"/>
+<text x="62" y="2038" fill="#00645e" font-size="14" font-weight="600">ConditionArgument</text>
+<text x="274" y="2038" fill="#13243a" font-size="14" font-weight="400">PromotionConditions.Argument</text>
+<text x="635" y="2038" fill="#13243a" font-size="14" font-weight="400">CustomerAge, CustomerTenureMonths, ActiveContractCount, ActiveServiceType,</text>
+<text x="635" y="2059" fill="#13243a" font-size="14" font-weight="400">MonthlyPrice, TotalMonthlyPrice, RemainingDays, NewContractDurationMonths,</text>
+<text x="635" y="2080" fill="#13243a" font-size="14" font-weight="400">ActiveService</text>
+<rect x="48" y="2095" width="1214" height="62" fill="#ffffff"/>
+<text x="62" y="2121" fill="#00645e" font-size="14" font-weight="600">ComparisonOperator</text>
+<text x="274" y="2121" fill="#13243a" font-size="14" font-weight="400">PromotionConditions.Operator</text>
+<text x="635" y="2121" fill="#13243a" font-size="14" font-weight="400">Equal, NotEqual, GreaterThan, GreaterOrEqual, LessThan, LessOrEqual,</text>
+<text x="635" y="2142" fill="#13243a" font-size="14" font-weight="400">Exists, NotExists</text>
+<rect x="48" y="2157" width="1214" height="41" fill="#e7eef6"/>
+<text x="62" y="2183" fill="#00645e" font-size="14" font-weight="600">PromotionType</text>
+<text x="274" y="2183" fill="#13243a" font-size="14" font-weight="400">Promotions.PromotionType</text>
+<text x="635" y="2183" fill="#13243a" font-size="14" font-weight="400">PercentageDiscount, FreeMonths</text>
+<rect x="48" y="2198" width="1214" height="41" fill="#ffffff"/>
+<text x="62" y="2224" fill="#00645e" font-size="14" font-weight="600">PromotionStatus</text>
+<text x="274" y="2224" fill="#13243a" font-size="14" font-weight="400">Promotions.Status</text>
+<text x="635" y="2224" fill="#13243a" font-size="14" font-weight="400">Draft, Active, Inactive, Expired</text>
+</g>
+</svg>

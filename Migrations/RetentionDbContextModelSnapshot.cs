@@ -504,11 +504,11 @@ namespace Retention.Migrations
 
                     b.ToTable("PromotionConditions", t =>
                         {
-                            t.HasCheckConstraint("CK_PromotionConditions_Argument", "\"Argument\" IN ('CustomerAge', 'CustomerTenureMonths', 'ActiveContractCount', 'ServiceType', 'MonthlyPrice', 'TotalMonthlyPrice', 'RemainingDays', 'NewContractDurationMonths', 'ActiveService')");
+                            t.HasCheckConstraint("CK_PromotionConditions_Argument", "\"Argument\" IN ('CustomerAge', 'CustomerTenureMonths', 'ActiveContractCount', 'ActiveServiceType', 'MonthlyPrice', 'TotalMonthlyPrice', 'RemainingDays', 'NewContractDurationMonths', 'ActiveService')");
 
                             t.HasCheckConstraint("CK_PromotionConditions_Operator", "\"Operator\" IN ('Equal', 'NotEqual', 'GreaterThan', 'GreaterOrEqual', 'LessThan', 'LessOrEqual', 'Exists', 'NotExists')");
 
-                            t.HasCheckConstraint("CK_PromotionConditions_Rule", "\"GroupNumber\" > 0 AND \"Value\" ~ '[^[:space:]]'\nAND ((\"Argument\" = 'ActiveService') = (\"Operator\" IN ('Exists', 'NotExists')))\nAND CASE\n    WHEN \"Argument\" = 'ActiveService' THEN \"Value\" ~* '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'\n    WHEN \"Argument\" = 'ServiceType' THEN \"Value\" ~ '^[1-9][0-9]*$'\n    WHEN \"Argument\" = 'NewContractDurationMonths' THEN \"Value\" IN ('12', '36', '60')\n    WHEN \"Argument\" IN ('MonthlyPrice', 'TotalMonthlyPrice') THEN \"Value\" ~ '^[0-9]+([.][0-9]{1,2})?$'\n    ELSE \"Value\" ~ '^[0-9]+$'\nEND");
+                            t.HasCheckConstraint("CK_PromotionConditions_Rule", "\"GroupNumber\" > 0 AND \"Value\" ~ '[^[:space:]]'\nAND ((\"Argument\" IN ('ActiveService', 'ActiveServiceType')) = (\"Operator\" IN ('Exists', 'NotExists')))\nAND CASE\n    WHEN \"Argument\" = 'ActiveService' THEN \"Value\" ~* '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'\n    WHEN \"Argument\" = 'ActiveServiceType' THEN \"Value\" ~* '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'\n    WHEN \"Argument\" = 'NewContractDurationMonths' THEN \"Value\" IN ('12', '36', '60')\n    WHEN \"Argument\" IN ('MonthlyPrice', 'TotalMonthlyPrice') THEN \"Value\" ~ '^[0-9]+([.][0-9]{1,2})?$'\n    ELSE \"Value\" ~ '^[0-9]+$'\nEND");
                         });
                 });
 
@@ -550,8 +550,8 @@ namespace Retention.Migrations
                         .HasMaxLength(150)
                         .HasColumnType("character varying(150)");
 
-                    b.Property<int>("ServiceTypeId")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("ServiceTypeId")
+                        .HasColumnType("uuid");
 
                     b.HasKey("ServiceId");
 
@@ -565,11 +565,10 @@ namespace Retention.Migrations
 
             modelBuilder.Entity("Retention.Models.ServiceType", b =>
                 {
-                    b.Property<int>("ServiceTypeId")
+                    b.Property<Guid>("ServiceTypeId")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("ServiceTypeId"));
+                        .HasColumnType("uuid")
+                        .HasDefaultValueSql("gen_random_uuid()");
 
                     b.Property<string>("Name")
                         .IsRequired()
