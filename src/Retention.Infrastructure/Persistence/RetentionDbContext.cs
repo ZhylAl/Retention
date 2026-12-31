@@ -19,6 +19,9 @@ public sealed class RetentionDbContext(DbContextOptions<RetentionDbContext> opti
     public DbSet<Communication> Communications => Set<Communication>();
     public DbSet<CommunicationAttempt> CommunicationAttempts => Set<CommunicationAttempt>();
 
+    public Task RefreshCustomerStatusesAsync(CancellationToken cancellationToken) =>
+        Database.ExecuteSqlRawAsync("SELECT retention_refresh_customer_statuses()", cancellationToken);
+
     protected override void OnModelCreating(ModelBuilder model)
     {
         model.HasPostgresExtension("btree_gist");

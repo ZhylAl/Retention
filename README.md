@@ -64,6 +64,12 @@ Successful creation returns HTTP 201 with the new customer and a `Location` head
 
 Authentication is not configured. Use local sample data for development.
 
+## Contract cancellation
+
+Apply migrations before starting the API. Send `POST /api/contracts/{id}/cancel` without a body to cancel one active contract during its service period. The endpoint returns 204 on success, 404 for an unknown ID and 409 if the contract is not currently active. It keeps the contract and sets its cancellation date to the current UTC date.
+
+PostgreSQL maintains the stored customer status when contracts change. A customer is active while at least one contract has status `Active` and satisfies `StartDate <= today < EndDate`. The API checks for date changes at startup and at midnight UTC. If the API is offline across midnight, the next startup reconciles the stored statuses. The migration also reconciles existing customers.
+
 ## Check migrations
 
 With the EF Core 10 CLI installed, run these checks from the repository root.

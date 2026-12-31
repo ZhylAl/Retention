@@ -24,6 +24,16 @@ public class Contract
     public required ContractStatus Status { get; set; }
     public DateOnly? CancelledDate { get; set; }
 
+    public bool TryCancel(DateOnly today)
+    {
+        if (Status != ContractStatus.Active || today < StartDate || today >= EndDate)
+            return false;
+
+        Status = ContractStatus.Cancelled;
+        CancelledDate = today;
+        return true;
+    }
+
     public Customer Customer { get; set; } = null!;
     public Service Service { get; set; } = null!;
     public ICollection<CustomerOffer> Offers { get; } = new List<CustomerOffer>();

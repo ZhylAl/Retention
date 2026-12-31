@@ -1,9 +1,28 @@
 @Retention.Api_HostAddress = http://localhost:5022
 @customerId = 00000000-0000-0000-0000-000000000000
 
+GET {{Retention.Api_HostAddress}}/api/customers?search=Alex
+Accept: application/json
+
+###
+
 # Replace customerId with a CustomerId from the Customers table.
 GET {{Retention.Api_HostAddress}}/api/customers/{{customerId}}
 Accept: application/json
+
+###
+
+# Replace the profile. Omitted optional fields are cleared.
+PUT {{Retention.Api_HostAddress}}/api/customers/{{customerId}}
+Content-Type: application/json
+
+{
+  "firstName": "Anna",
+  "lastName": "Smith",
+  "dateOfBirth": "1990-01-01",
+  "address": "Warsaw",
+  "phoneNumber": "+48123456789"
+}
 
 ###
 

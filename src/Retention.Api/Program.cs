@@ -1,4 +1,5 @@
 using Retention.Api.Exceptions;
+using Retention.Api.Services;
 using Retention.Application;
 using Retention.Infrastructure;
 using Retention.Infrastructure.Persistence;
@@ -22,6 +23,7 @@ builder.Services.AddControllers();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ValidationExceptionHandler>();
 builder.Services.AddOpenApi();
+builder.Services.AddHostedService<CustomerStatusWorker>();
 
 await using var app = builder.Build();
 
